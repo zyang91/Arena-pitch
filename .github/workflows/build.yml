@@ -1,12 +1,18 @@
-name: Build
+name: Build and deploy
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+# One deploy at a time; a newer push replaces a queued one.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -18,12 +24,27 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # tsc --noEmit, then vite build into dist/
+      # tsc --noEmit, then vite build into dist/ (base "./", so it works under /Arena-pitch/)
       - run: npm run build
-      # Every photo the slides reference must be committed.
       - name: Check every photo the slides use is committed
         run: bash scripts/used-photos.sh --check
-      - uses: actions/upload-artifact@v4
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: deck
           path: dist/
+
+  # Only main is published; pull requests stop after the build.
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
