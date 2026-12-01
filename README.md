@@ -1,2 +1,17 @@
 # Arena-pitch
-Arena for city at night talk
+
+Two Ways to Build a District Around a Venue: a short pitch comparing Downtown Atlanta's arena district (State Farm Arena, Mercedes-Benz Stadium, Centennial Yards) with The Battery Atlanta, from a site visit on 2 Oct 2026.
+
+```bash
+npm install
+npm run dev      # http://localhost:8531
+npm run build    # static deck in dist/
+```
+
+Keys: → / ← (or space) step, Home/End, `t` Day/Night, `f` fullscreen. Slides are linkable as `#/<slide>/<step>`.
+
+- `src/slides.tsx`: the 16 slides; `docs/script.md`: the speaking script.
+- `src/data/photos.ts`: time and GPS of each site photo (from EXIF); the JPGs in `public/img/` are resized with EXIF removed.
+- `src/data/basemaps.ts`: map geometry from OpenStreetMap (© OpenStreetMap contributors, ODbL), made by `npm run maps` (`scripts/osm.py`).
+- `src/data/marta.ts`: MARTA rail lines and stations from MARTA's official GTFS feed, made by `scripts/marta.py` (download and unzip https://www.itsmarta.com/google_transit_feed/google_transit.zip first).
+- Only the photos the slides use are committed (`scripts/used-photos.sh` lists them; `.gitignore` allowlists them). CI (`.github/workflows/build.yml`) typechecks, builds, and fails if a used photo is missing.
