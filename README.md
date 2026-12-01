@@ -14,4 +14,4 @@ Keys: → / ← (or space) step, Home/End, `t` Day/Night, `f` fullscreen. Slides
 - `src/data/photos.ts`: time and GPS of each site photo (from EXIF); the JPGs in `public/img/` are resized with EXIF removed.
 - `src/data/basemaps.ts`: map geometry from OpenStreetMap (© OpenStreetMap contributors, ODbL), made by `npm run maps` (`scripts/osm.py`).
 - `src/data/marta.ts`: MARTA rail lines and stations from MARTA's official GTFS feed, made by `scripts/marta.py` (download and unzip https://www.itsmarta.com/google_transit_feed/google_transit.zip first).
-- Only the photos the slides use are committed (`scripts/used-photos.sh` lists them; `.gitignore` allowlists them). CI (`.github/workflows/build.yml`) typechecks, builds, and fails if a used photo is missing.
+- Only the photos the slides use are committed (`scripts/used-photos.sh` lists them; `.gitignore` allowlists them). CI (`.github/workflows/build.yml`) typechecks, builds, fails if a used photo is missing, and on `main` deploys the deck to GitHub Pages: https://zhanchaoyang.com/Arena-pitch/
