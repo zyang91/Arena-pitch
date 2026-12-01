@@ -127,16 +127,20 @@ export interface Mark { id: string; n: string }
 
 /**
  * A site's base map with the walk traced from photo GPS, in time order.
- * `marks` puts numbered labels on chosen photos; `parking` colours surface lots and decks.
+ * `marks` puts numbered labels on chosen photos; `parking` colours surface lots and decks;
+ * `segment` [first, last] photo ids draws that stretch of the walk in bold.
  */
-export function RouteMap({ site, w, h, marks = [], parking = false, extra }: {
+export function RouteMap({ site, w, h, marks = [], parking = false, extra, segment, view: crop }: {
   site: "downtown" | "battery"; w: number; h: number; marks?: Mark[]; parking?: boolean; extra?: ReactNode;
+  segment?: [string, string]; view?: [number, number, number, number];
 }) {
   const m = site === "downtown" ? downtown : battery;
   const pts = PHOTOS.filter((p) => p.site === site);
   const xy = (p: Photo) => proj(m, p.lat, p.lon);
-  const view: [number, number, number, number] = site === "downtown" ? DT_VIEW : BT_VIEW;
-  const path = "M" + pts.map((p) => xy(p).map((v) => v.toFixed(1)).join(",")).join("L");
+  const view: [number, number, number, number] = crop ?? (site === "downtown" ? DT_VIEW : BT_VIEW);
+  const line = (ps: Photo[]) => "M" + ps.map((p) => xy(p).map((v) => v.toFixed(1)).join(",")).join("L");
+  const path = line(pts);
+  const seg = segment && pts.slice(pts.findIndex((p) => p.id === segment[0]), pts.findIndex((p) => p.id === segment[1]) + 1);
   return (
     <Base m={m} view={view} w={w} h={h} className={`route ${site} ${parking ? "parking-on" : ""}`}
       skip={site === "downtown" ? ["rail-subway"] : []}
@@ -144,6 +148,7 @@ export function RouteMap({ site, w, h, marks = [], parking = false, extra }: {
       {site === "downtown" && <Rail m={m} width={16} dot={12} />}
       {extra}
       <path d={path} className="walk" />
+      {seg && <path d={line(seg)} className="walk-seg" />}
       {pts.map((p) => { const [x, y] = xy(p); return <circle key={p.id} cx={x} cy={y} r={site === "downtown" ? 7 : 6} className="shot" />; })}
       {marks.map((k) => {
         const p = pts.find((q) => q.id === k.id);

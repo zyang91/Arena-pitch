@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { R, useStep, type SlideDef } from "./deck";
 import { MapText, MetroMap, RouteMap } from "./maps";
-import { photo } from "./data/photos";
+import { PHOTOS, photo } from "./data/photos";
+import { thumb, useLightbox } from "./lightbox";
 
 // The pitch: ~11 minutes. The speaking script is docs/script.md; keep the two in step.
 // Photos are referred to by their camera number (IMG_xxxx); see src/data/photos.ts.
@@ -14,16 +15,18 @@ const clock = (t: string) => {
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
 };
 
-/** A site photo, absolutely placed. Caption shows the time it was taken. */
-function Ph({ id, x, y, w, h, cap, tag, num, pos, flat, children, style, noTime }: {
+/** A site photo, absolutely placed. Caption shows the time it was taken. Click: full screen. */
+function Ph({ id, x, y, w, h, cap, tag, num, pos, flat, children, style, noTime, small }: {
   id: string; x?: number; y?: number; w?: number; h?: number; cap?: ReactNode; tag?: [Site, string];
   num?: [Site, string]; pos?: string; flat?: boolean; children?: ReactNode; style?: CSSProperties; noTime?: boolean;
+  small?: boolean;
 }) {
   const p = photo(id);
+  const open = useLightbox();
   const place: CSSProperties = x === undefined ? {} : { left: x, top: y, width: w, height: h };
   return (
-    <figure className={`ph ${flat ? "flat" : ""}`} style={{ ...place, ...style }}>
-      <img src={p.src} alt={typeof cap === "string" ? cap : ""} style={pos ? { objectPosition: pos } : undefined} />
+    <figure className={`ph zoomable ${flat ? "flat" : ""}`} style={{ ...place, ...style }} onClick={() => open(id)}>
+      <img src={small ? thumb(id) : p.src} alt={typeof cap === "string" ? cap : ""} style={pos ? { objectPosition: pos } : undefined} />
       {tag && <span className={`tag ${tag[0]}`}>{tag[1]}</span>}
       {num && <span className={`num ${num[0]}`}>{num[1]}</span>}
       {(cap || !noTime) && (
@@ -95,11 +98,29 @@ function CmpTable() {
   );
 }
 
+/** Every photo from one stretch of a visit as a contact sheet. Click one for full screen + its map spot. */
+function Gallery({ ids, cols, rows }: { ids: string[]; cols: number; rows: number }) {
+  const open = useLightbox();
+  return (
+    <div className="gallery" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` }}>
+      {ids.map((id) => (
+        <button key={id} className="g-cell" onClick={() => open(id)} aria-label={`Open photo IMG_${id}`}>
+          <img src={thumb(id)} alt="" loading="lazy" />
+          <span>{clock(photo(id).time)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+const idsBetween = (site: "downtown" | "battery", from = "00:00", to = "99:99") =>
+  PHOTOS.filter((p) => p.site === site && p.time >= from && p.time <= to).map((p) => p.id);
+
 const DOWNTOWN = "Downtown";
 const BATTERY = "The Battery";
 const HOOK = "Why";
 const CMP = "Compare";
 const SO = "So what";
+const GAL = "Gallery";
 
 // ------------------------------------------------------------------ slides
 
@@ -371,6 +392,43 @@ export const slides: SlideDef[] = [
     ),
   },
 
+  // ------------------------------------------------------------ 11 · outside the island (0:50)
+  {
+    id: "outside", part: BATTERY, title: "Outside the island", steps: 2,
+    render: () => (
+      <>
+        <div className="map-frame" style={{ left: 72, top: 86, width: 480, height: 736 }}>
+          <RouteMap site="battery" w={480} h={736} segment={["0073", "0091"]} view={[330, 330, 560, 860]}
+            marks={[{ id: "0073", n: "↘" }, { id: "0091", n: "↗" }]}
+            extra={<>
+              <MapText site="battery" lat={33.8905} lon={-84.4700} anchor="middle">The Battery</MapText>
+              <MapText site="battery" lat={33.8851} lon={-84.4738} cls="road hot" anchor="middle">Cobb Pkwy</MapText>
+            </>} />
+          <span className="osm">© OpenStreetMap contributors · orange = outside</span>
+        </div>
+        <div style={{ position: "absolute", left: 600, top: 86, width: 928 }}>
+          <p className="kicker bt">The Battery · outside the island · <span className="dt-c">5:31 → 5:37 pm</span></p>
+          <h2 style={{ marginBottom: 0 }}>Six minutes off the island</h2>
+        </div>
+        {([
+          ["0076", "Eight lanes, trucks, no crossing in sight", 0],
+          ["0080", "A fence between sidewalk and traffic", 0],
+          ["0083", "Red curb, turn lanes, no shade", 0],
+          ["0084", "Sidewalk squeezed by a hedge", 1],
+          ["0087", "Power lines, a drive-thru, no one walking", 1],
+          ["0088", "Fast food set back behind its lot", 1],
+          ["0090", "KFC across the parkway", 2],
+          ["0085", "An auto shop and its parking", 2],
+          ["0091", "A hotel, back toward the district", 2],
+        ] as const).map(([id, cap, at], i) => (
+          <R key={id} at={at}>
+            <Ph id={id} x={600 + (i % 3) * 314} y={196 + Math.floor(i / 3) * 212} w={300} h={200} cap={cap} pos="50% 62%" />
+          </R>
+        ))}
+      </>
+    ),
+  },
+
   // ------------------------------------------------------------ 11 · parking (0:40)
   {
     id: "parking", part: CMP, title: "Parking", steps: 1,
@@ -457,7 +515,7 @@ export const slides: SlideDef[] = [
         <CmpTable />
         <R at={3}>
           {(["9982", "9996", "0005", "0023", "0032", "0098"] as const).map((id, i) => (
-            <Ph key={id} id={id} x={72 + i * 246 + (i >= 3 ? 20 : 0)} y={660} w={226} h={162} noTime
+            <Ph key={id} id={id} x={72 + i * 246 + (i >= 3 ? 20 : 0)} y={660} w={226} h={162} noTime small
               tag={i < 3 ? ["dt", "DT"] : ["bt", "BT"]} pos={id === "0032" ? "50% 70%" : undefined} />
           ))}
         </R>
@@ -504,6 +562,38 @@ export const slides: SlideDef[] = [
           </h1>
           <R at={1}><p className="by" style={{ fontSize: 22 }}>Thank you · Questions?</p></R>
         </div>
+      </>
+    ),
+  },
+
+  // ------------------------------------------------------------ appendix · photo gallery
+  {
+    id: "gal-dt", part: GAL, title: "Gallery: Downtown",
+    render: () => (
+      <>
+        <p className="kicker dt">Gallery · Downtown · 1:33–1:40 pm · {idsBetween("downtown").length} photos</p>
+        <h2 style={{ fontSize: 44 }}>Every photo, in the order I took them. Click to open.</h2>
+        <Gallery ids={idsBetween("downtown")} cols={6} rows={4} />
+      </>
+    ),
+  },
+  {
+    id: "gal-bt1", part: GAL, title: "Gallery: The Battery, inside",
+    render: () => (
+      <>
+        <p className="kicker bt">Gallery · The Battery · 5:03–5:26 pm · inside the district</p>
+        <h2 style={{ fontSize: 44 }}>Arriving, the lawn, the promenade, the garages</h2>
+        <Gallery ids={idsBetween("battery", "17:00", "17:26")} cols={11} rows={4} />
+      </>
+    ),
+  },
+  {
+    id: "gal-bt2", part: GAL, title: "Gallery: The Battery, edge and evening",
+    render: () => (
+      <>
+        <p className="kicker bt">Gallery · The Battery · 5:27–6:45 pm · out to Cobb Parkway, back for the evening</p>
+        <h2 style={{ fontSize: 44 }}>Off the island, and back for the evening</h2>
+        <Gallery ids={idsBetween("battery", "17:27", "23:59")} cols={11} rows={4} />
       </>
     ),
   },

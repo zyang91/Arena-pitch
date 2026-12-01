@@ -10,8 +10,8 @@ npm run build    # static deck in dist/
 
 Keys: → / ← (or space) step, Home/End, `t` Day/Night, `f` fullscreen. Slides are linkable as `#/<slide>/<step>`.
 
-- `src/slides.tsx`: the 16 slides; `docs/script.md`: the speaking script.
+- `src/slides.tsx`: 17 slides plus a 3-page photo gallery; click any photo for a full-screen view with its spot on the map (`src/lightbox.tsx`); `docs/script.md`: the speaking script.
 - `src/data/photos.ts`: time and GPS of each site photo (from EXIF); the JPGs in `public/img/` are resized with EXIF removed.
 - `src/data/basemaps.ts`: map geometry from OpenStreetMap (© OpenStreetMap contributors, ODbL), made by `npm run maps` (`scripts/osm.py`).
 - `src/data/marta.ts`: MARTA rail lines and stations from MARTA's official GTFS feed, made by `scripts/marta.py` (download and unzip https://www.itsmarta.com/google_transit_feed/google_transit.zip first).
-- Only the photos the slides use are committed (`scripts/used-photos.sh` lists them; `.gitignore` allowlists them). CI (`.github/workflows/build.yml`) typechecks, builds, fails if a used photo is missing, and on `main` deploys the deck to GitHub Pages: https://zhanchaoyang.com/Arena-pitch/
+- Every site photo is committed (the gallery shows them all): full size in `public/img/<site>/`, 480px thumbnails in `public/img/thumb/`; `scripts/used-photos.sh --check` makes sure each has both. CI (`.github/workflows/build.yml`) typechecks, builds, fails if a used photo is missing, and on `main` deploys the deck to GitHub Pages: https://zhanchaoyang.com/Arena-pitch/
