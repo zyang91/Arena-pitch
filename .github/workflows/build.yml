@@ -26,7 +26,7 @@ jobs:
       - run: npm ci
       # tsc --noEmit, then vite build into dist/ (base "./", so it works under /Arena-pitch/)
       - run: npm run build
-      - name: Check every photo the slides use is committed
+      - name: Check every photo has its full-size image and thumbnail
         run: bash scripts/used-photos.sh --check
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'

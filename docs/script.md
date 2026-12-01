@@ -1,6 +1,6 @@
 # Speaking script · Two Ways to Build a District Around a Venue
 
-About 11 minutes. `→` = press the right arrow (reveals the next step or moves on). `t` switches Day/Night, `f` fullscreen.
+About 12 minutes. Click any photo to open it full screen (← → browse that site's photos, Esc closes; the deck keys pause while it is open). `→` = press the right arrow (reveals the next step or moves on). `t` switches Day/Night, `f` fullscreen.
 
 | # | Slide | Time | Steps |
 |---|---|---|---|
@@ -14,12 +14,14 @@ About 11 minutes. `→` = press the right arrow (reveals the next step or moves 
 | 8 | Site visit: The Battery (route + vibe) | 0:40 | 2 |
 | 9 | The Battery, six lenses | 0:45 | 1 |
 | 10 | Walkable inside, eight lanes outside | 0:50 | 2 |
-| 11 | Parking | 0:30 | 1 |
-| 12 | Mixed use | 0:40 | 2 |
-| 13 | Wayfinding | 0:25 | 1 |
-| 14 | Head to head (table) | 0:50 | 3 |
-| 15 | So what | 0:50 | 2 |
-| 16 | Closing | 0:20 | 1 |
+| 11 | Outside the island | 0:50 | 2 |
+| 12 | Parking | 0:30 | 1 |
+| 13 | Mixed use | 0:40 | 2 |
+| 14 | Wayfinding | 0:25 | 1 |
+| 15 | Head to head (table) | 0:50 | 3 |
+| 16 | So what | 0:50 | 2 |
+| 17 | Closing | 0:20 | 1 |
+| 18–20 | Gallery (appendix: every photo, for Q&A) | – | – |
 
 ## 1 · Title
 Same Friday, 2 October. Left: Downtown at 1:35 in the afternoon. Right: The Battery at 6:43 in the evening. Two districts built around sports venues, and they could not feel more different.
@@ -51,20 +53,26 @@ Shops with apartments above, a promenade, families on the lawn. → And: a sign 
 ## 10 · Inside vs. edge
 The strongest feeling of the visit. → Two minutes later I was on Cobb Parkway: eight lanes, power lines, strip malls. → The comfort stops at the property line.
 
-## 11 · Parking
+## 11 · Outside the island
+The orange stretch on the map: 5:31 to 5:37 pm. → Eight lanes, a fence between you and the traffic, red curbs, a sidewalk squeezed by hedges. → Drive-thrus, KFC across the parkway, a hotel on the way back. Six minutes, and none of the island survives.
+
+## 12 · Parking
 Downtown: lots in plain sight. → The Battery: same garages, hidden and uniform.
 
-## 12 · Mixed use
+## 13 · Mixed use
 Downtown today is mostly the venues. → The Battery: live, work, eat. → Shows, a cinema, sports bars: everything programmed by one operator.
 
-## 13 · Wayfinding
+## 14 · Wayfinding
 One static sign downtown. → A branded system of kiosks and signs.
 
-## 14 · Table
+## 15 · Table
 Read row by row; land on the feeling: bulldozed vs. walkable and safe, and also gentrified.
 
-## 15 · So what
+## 16 · So what
 Is the Battery's completeness the product of its separation? → Downtown is more urban, so harder to give a feeling. → Next: foot-traffic data on no-game days, imported demand or reallocation.
 
-## 16 · Closing
+## 17 · Closing
 Read the line. → Thank you.
+
+## 18–20 · Gallery
+Appendix for questions: all 111 photos in time order. Click any to show it full screen with its spot on the map.
