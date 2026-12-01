@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # tsc --noEmit, then vite build into dist/
+      - run: npm run build
+      # Every photo the slides reference must be committed.
+      - name: Check every photo the slides use is committed
+        run: bash scripts/used-photos.sh --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deck
+          path: dist/
